@@ -269,6 +269,17 @@ a, p, h1, figcaption, em, li{
   height: 43%;
   transform: rotate(0.35deg);
 }
+#bartenderSasha{
+  display: none;
+  position: absolute;
+  bottom: 33.365%;
+  right: 16dvh;
+  height: 38%;
+  transform: rotate(1.4deg);
+}
+#bartenderPercival{
+  display: none;
+}
 .AMIGA{
   position: absolute;
   bottom: 28.8%;

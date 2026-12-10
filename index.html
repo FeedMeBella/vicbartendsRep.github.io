@@ -71,6 +71,7 @@
         </h1>
         <img class="BartenderSelector" id="VicSelect" src="assets/VicBartendSelect.png" alt="Select Vic">
         <img class="BartenderSelector" id="LyriaSelect" src="assets/LyriaBartendSelect.png" alt="Select Lyria">
+        <!-- <img class="BartenderSelector" id="SashaSelect" src="assets/SashaBartendSelect.png" alt="Select Sasha"> -->
         <img class="BartenderSelector" id="PercivalSelect" src="assets/PercivalBartendSelect.png" alt="Select Percival">
       </div> 
     </div>
@@ -124,6 +125,8 @@
 
         <img class="bartender pointer" id="bartenderVic" src="./assets/VicGif.png" alt="Bartender" draggable="false">
         <img class="bartender pointer" id="bartenderLyria" src="./assets/LyriaGif.png" alt="Bartender" draggable="false">
+        <!-- <img class="bartender pointer" id="bartenderSasha" src="./assets/SashaGif.png" alt="Bartender" draggable="false"> -->
+        <img class="bartender pointer" id="bartenderPercival" src="./assets/VicGif.png" alt="Bartender" draggable="false">
         <a href="My_Art" draggable="false"><img class="AMIGA pointer" src="./assets/Amiga.gif" alt="AmigaPC" draggable="false"></a> 
         <a class="imood pointer" target="_blank" href="https://www.imood.com/users/Max_is_Dreaming"><img src="https://moods.imood.com/display/uname-Max_is_Dreaming/imood.gif" alt="The current mood of Max_is_Dreaming at www.imood.com" border="0"></a>
 
@@ -292,10 +295,16 @@
     "I thought my journey was weird enough, and now look where I am...",
     "How can a spider web be the width of the whole world?"
   ];
+
+  // const messagesSasha= [
+  //   "what?"
+  // ];
   let messages = [];
 
   const bartenderVic = document.getElementById("bartenderVic");
   const bartenderLyria = document.getElementById("bartenderLyria");
+  //const bartenderSasha = document.getElementById("bartenderSasha");
+  const bartenderPercival = document.getElementById("bartenderPercival");
 
   const desktopBubble = document.getElementById("desktop-bubble");
   const mobileBubble = document.getElementById("mobile-bubble");
@@ -321,6 +330,7 @@
     if (selectedbartender == "Lyria") { 
       bartenderVic.style.display = "none";
       bartenderLyria.style.display = "inline";
+      //bartenderSasha.style.display = "none";
       pointer.forEach(pointer => {pointer.style.setProperty("cursor", "url('./assets/CursorLyria2.png'), default", "important");});
       document.body.style.setProperty("cursor", "url('./assets/CursorLyria1.png'), default", "important");
 
@@ -334,17 +344,33 @@
 
 
     } else {
-      bartenderVic.style.display = "inline";
-      bartenderLyria.style.display = "none";
-      pointer.forEach(pointer => {pointer.style.setProperty("cursor", "url('./assets/CursorVic2.png'), default", "important");});
-      document.body.style.setProperty("cursor", "url('./assets/CursorVic1.png'), default", "important");
+      // if (selectedbartender == "Sasha") { 
+      //   bartenderVic.style.display = "none";
+      //   bartenderLyria.style.display = "none";
+      //   bartenderSasha.style.display = "inline";
+      //   pointer.forEach(pointer => {pointer.style.setProperty("cursor", "url('./assets/CursorVic2.png'), default", "important");});
+      //   document.body.style.setProperty("cursor", "url('./assets/CursorVic1.png'), default", "important");
 
-      desktopBubble.src = vicDesktopBubbleSrc;
-      mobileBubble.src = vicMobileBubbleSrc;
-      messages = [...messagesVic];
+      //   desktopBubble.src = vicDesktopBubbleSrc;
+      //   mobileBubble.src = vicMobileBubbleSrc;
+      //   messages = [...messagesSasha];
 
-      bubbleText.textContent = getRandomMessage(bubbleText.textContent);
-    }
+      //   bubbleText.textContent = getRandomMessage(bubbleText.textContent);
+      // } else{
+        
+        bartenderVic.style.display = "inline";
+        bartenderLyria.style.display = "none";
+        //bartenderSasha.style.display = "none";
+        pointer.forEach(pointer => {pointer.style.setProperty("cursor", "url('./assets/CursorVic2.png'), default", "important");});
+        document.body.style.setProperty("cursor", "url('./assets/CursorVic1.png'), default", "important");
+
+        desktopBubble.src = vicDesktopBubbleSrc;
+        mobileBubble.src = vicMobileBubbleSrc;
+        messages = [...messagesVic];
+
+        bubbleText.textContent = getRandomMessage(bubbleText.textContent);
+      //}
+    } //MAKE A FUNCTION PLEASEEEEEEE THIS CODE SUXXXXX
   }
 </script>
 
@@ -597,6 +623,7 @@ let bubbleHasAppeared = false;
 const loadingtext = document.getElementById("loadingtext");
 const VicSelected = document.getElementById("VicSelect");
 const LyriaSelected = document.getElementById("LyriaSelect");
+//const SashaSelected = document.getElementById("SashaSelect");
 const PercivalSelected = document.getElementById("PercivalSelect");
 const BartenderSelect = document.querySelector(".Bartenderselect");
 let selectedbartender = sessionStorage.getItem('bartender');
@@ -685,6 +712,13 @@ function onLoadingComplete() {
         sessionStorage.setItem('bartender', "Lyria");
         proceed();
       });
+
+      // SashaSelected.addEventListener('click', () => {
+      //   BSsound2.play().catch(err => {console.warn("Autoplay prevented:", err);});
+      //   selectedbartender = "Sasha";
+      //   sessionStorage.setItem('bartender', "Sasha");
+      //   proceed();
+      // });
 
       PercivalSelected.addEventListener('click', () => {
         BSsound2.play().catch(err => {console.warn("Autoplay prevented:", err);});
